@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import Loader from 'components/Loader';
+import TestingBanner from 'components/TestingBanner';
 import Header from 'components/Header';
 import { GithubCorner } from 'components/Github';
 import Filter from 'components/Filter';
@@ -22,6 +23,7 @@ function App() {
     <S.Container>
       {isFetching && <Loader />}
       <GithubCorner />
+      <TestingBanner />
       <Header />
       <S.TwoColumnGrid>
         <S.Side>

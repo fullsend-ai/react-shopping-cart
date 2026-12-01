@@ -40,6 +40,21 @@ describe('[components] - App', () => {
     ).toBeTruthy();
   });
 
+  test('should render the testing banner above the Red Hat header', () => {
+    setup();
+    const bannerText = screen.getByText('testing - recording a demo', {
+      exact: true,
+    });
+    const header = screen.getByRole('banner');
+    const logo = screen.getByRole('img', { name: /red hat/i });
+    expect(header).toContainElement(logo);
+    expect(header).not.toContainElement(bannerText);
+    expect(
+      bannerText.compareDocumentPosition(logo) &
+        Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
   test('should not render the recruiter banner', () => {
     setup();
     expect(

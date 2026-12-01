@@ -1,8 +1,8 @@
 # UI shell
 
-The page frame around the catalog and the cart: header, loader, GitHub
-corner, the two-column layout, the theme, and the shared checkbox the filters
-use.
+The page frame around the catalog and the cart: testing banner, header,
+loader, GitHub corner, the two-column layout, the theme, and the shared
+checkbox the filters use.
 
 ## Layout
 
@@ -13,6 +13,7 @@ order:
 Container
   Loader          only while isFetching
   GithubCorner    corner link, top-left of the page
+  TestingBanner   full-width "testing - recording a demo" strip
   Header          Red Hat logo, centred
   TwoColumnGrid   <main>, max-width 1200px
     Side          Filter (Sizes, Brand)
@@ -34,12 +35,13 @@ There is no router, no other page and no footer. The app is a single view.
 
 ## Components
 
-| Component      | File                                  | What it does                                                                                                                                                                                        |
-| -------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Header`       | `src/components/Header/`              | Shows `src/static/red-hat-logo.svg` (alt "Red Hat"), centred, 40px high. No navigation, search or account menu.                                                                                     |
-| `Loader`       | `src/components/Loader/`              | A fixed, centred spinner over the page while `isFetching` is true, which is during the initial load and after every filter toggle.                                                                  |
-| `GithubCorner` | `src/components/Github/GithubCorner/` | The octocat corner link, an absolutely positioned SVG at the top-left (mirrored). It points to the **upstream** repo `jeffersonRibeiro/react-shopping-cart`, not `fullsend-ai/react-shopping-cart`. |
-| `Checkbox`     | `src/commons/Checkbox/`               | The shared filter checkbox. See below.                                                                                                                                                              |
+| Component       | File                                  | What it does                                                                                                                                                                                        |
+| --------------- | ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TestingBanner` | `src/components/TestingBanner/`       | Full-width strip above `Header` reading "testing - recording a demo". Shown on every deployment, live store included (no build flag). 80px side padding clears `GithubCorner`.                      |
+| `Header`        | `src/components/Header/`              | Shows `src/static/red-hat-logo.svg` (alt "Red Hat"), centred, 40px high. No navigation, search or account menu.                                                                                     |
+| `Loader`        | `src/components/Loader/`              | A fixed, centred spinner over the page while `isFetching` is true, which is during the initial load and after every filter toggle.                                                                  |
+| `GithubCorner`  | `src/components/Github/GithubCorner/` | The octocat corner link, an absolutely positioned SVG at the top-left (mirrored). It points to the **upstream** repo `jeffersonRibeiro/react-shopping-cart`, not `fullsend-ai/react-shopping-cart`. |
+| `Checkbox`      | `src/commons/Checkbox/`               | The shared filter checkbox. See below.                                                                                                                                                              |
 
 ## Theme
 
@@ -83,8 +85,8 @@ label.
   Do not add a second checkbox component.
 - **A layout change:** use the theme breakpoints and colours rather than new
   literals, keep the sidebar in `S.Side`, and keep the cart outside the grid.
-- **New copy or a banner:** the header holds only the logo today. Put
-  page-level text in `MainHeader` or a new component in `App`.
+- **New copy or a banner:** the header holds only the logo. Put page-level
+  text in `MainHeader` or a new component in `App`, as `TestingBanner` does.
 - **Accessibility:** product cards are focusable, and Enter or Space adds to
   the cart. Focus states use `colors.secondary`. Keep both for new
   interactive elements.

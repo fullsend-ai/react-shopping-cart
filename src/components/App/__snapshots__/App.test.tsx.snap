@@ -6,7 +6,7 @@ Object {
   "baseElement": <body>
     <div>
       <div
-        class="sc-gGLAoT"
+        class="sc-fbIWeB"
       >
         <div
           class="sc-bdnzMm gXfLVm"
@@ -18,7 +18,7 @@ Object {
         </div>
         <a
           aria-label="View source on Github"
-          class="sc-eCAofS fhasED"
+          class="sc-gKzZKs pLLDF"
           href="https://github.com/jeffersonRibeiro/react-shopping-cart"
         >
           <svg
@@ -32,7 +32,7 @@ Object {
               d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"
             />
             <path
-              class="sc-hKFxhv"
+              class="sc-jSFiLV"
               d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
               fill="currentColor"
               style="transform-origin: 130px 106px;"
@@ -43,31 +43,40 @@ Object {
             />
           </svg>
         </a>
+        <div
+          class="sc-gtsusp fbLSgN"
+        >
+          <p
+            class="sc-dlnlqM eUHiJf"
+          >
+            testing - recording a demo
+          </p>
+        </div>
         <header
-          class="sc-gtsusp iiPipA"
+          class="sc-hKFxhv dwPVfF"
         >
           <img
             alt="Red Hat"
-            class="sc-dlnlqM jhdiiw"
+            class="sc-eCAofS hXkFgv"
             src="red-hat-logo.svg"
           />
         </header>
         <main
-          class="sc-ckTSLG dwxMhm"
+          class="sc-FRoBo iusjEI"
         >
           <div
-            class="sc-fbIWeB cCtmhy"
+            class="sc-fXaxWs cpZXos"
           >
             <div
-              class="sc-jSFiLV"
+              class="sc-iCoJwv"
             >
               <h4
-                class="sc-fujAuS dxDzXe"
+                class="sc-jrsLdz fOjbyF"
               >
                 Sizes:
               </h4>
               <div
-                class="sc-gKzZKs etuilD"
+                class="sc-fujAuS hGRjlh"
               >
                 <label>
                   <input
@@ -83,7 +92,7 @@ Object {
                 </label>
               </div>
               <div
-                class="sc-gKzZKs etuilD"
+                class="sc-fujAuS hGRjlh"
               >
                 <label>
                   <input
@@ -99,7 +108,7 @@ Object {
                 </label>
               </div>
               <div
-                class="sc-gKzZKs etuilD"
+                class="sc-fujAuS hGRjlh"
               >
                 <label>
                   <input
@@ -115,7 +124,7 @@ Object {
                 </label>
               </div>
               <div
-                class="sc-gKzZKs etuilD"
+                class="sc-fujAuS hGRjlh"
               >
                 <label>
                   <input
@@ -131,7 +140,7 @@ Object {
                 </label>
               </div>
               <div
-                class="sc-gKzZKs etuilD"
+                class="sc-fujAuS hGRjlh"
               >
                 <label>
                   <input
@@ -147,7 +156,7 @@ Object {
                 </label>
               </div>
               <div
-                class="sc-gKzZKs etuilD"
+                class="sc-fujAuS hGRjlh"
               >
                 <label>
                   <input
@@ -163,7 +172,7 @@ Object {
                 </label>
               </div>
               <div
-                class="sc-gKzZKs etuilD"
+                class="sc-fujAuS hGRjlh"
               >
                 <label>
                   <input
@@ -179,12 +188,12 @@ Object {
                 </label>
               </div>
               <h4
-                class="sc-fujAuS dxDzXe"
+                class="sc-jrsLdz fOjbyF"
               >
                 Brand:
               </h4>
               <div
-                class="sc-gKzZKs sc-iCoJwv etuilD dVMMEz"
+                class="sc-fujAuS sc-pNXYm hGRjlh gvWEyT"
               >
                 <label>
                   <input
@@ -202,10 +211,10 @@ Object {
             </div>
           </div>
           <main
-            class="sc-FRoBo"
+            class="sc-dvXWyJ"
           >
             <main
-              class="sc-fXaxWs iwOdso"
+              class="sc-TtYgO dPrJvG"
             >
               <p>
                 0
@@ -213,21 +222,21 @@ Object {
               </p>
             </main>
             <div
-              class="sc-iemZnr jycrXB"
+              class="sc-hHEhZx ejlYrJ"
             />
           </main>
         </main>
         <div
-          class="sc-khIiyK kJsotN"
+          class="sc-jgPAOg fsfmqM"
         >
           <button
-            class="sc-ArinF lFCdO"
+            class="sc-hTRmfb iPClqH"
           >
             <div
-              class="sc-hTRmfb jkMHSY"
+              class="sc-gSYEux dFXJoO"
             >
               <div
-                class="sc-jgPAOg iSzPzl"
+                class="sc-laZKXu ibsyOk"
                 title="Products in cart quantity"
               >
                 0
@@ -240,7 +249,7 @@ Object {
   </body>,
   "container": <div>
     <div
-      class="sc-gGLAoT"
+      class="sc-fbIWeB"
     >
       <div
         class="sc-bdnzMm gXfLVm"
@@ -252,7 +261,7 @@ Object {
       </div>
       <a
         aria-label="View source on Github"
-        class="sc-eCAofS fhasED"
+        class="sc-gKzZKs pLLDF"
         href="https://github.com/jeffersonRibeiro/react-shopping-cart"
       >
         <svg
@@ -266,7 +275,7 @@ Object {
             d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"
           />
           <path
-            class="sc-hKFxhv"
+            class="sc-jSFiLV"
             d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
             fill="currentColor"
             style="transform-origin: 130px 106px;"
@@ -277,31 +286,40 @@ Object {
           />
         </svg>
       </a>
+      <div
+        class="sc-gtsusp fbLSgN"
+      >
+        <p
+          class="sc-dlnlqM eUHiJf"
+        >
+          testing - recording a demo
+        </p>
+      </div>
       <header
-        class="sc-gtsusp iiPipA"
+        class="sc-hKFxhv dwPVfF"
       >
         <img
           alt="Red Hat"
-          class="sc-dlnlqM jhdiiw"
+          class="sc-eCAofS hXkFgv"
           src="red-hat-logo.svg"
         />
       </header>
       <main
-        class="sc-ckTSLG dwxMhm"
+        class="sc-FRoBo iusjEI"
       >
         <div
-          class="sc-fbIWeB cCtmhy"
+          class="sc-fXaxWs cpZXos"
         >
           <div
-            class="sc-jSFiLV"
+            class="sc-iCoJwv"
           >
             <h4
-              class="sc-fujAuS dxDzXe"
+              class="sc-jrsLdz fOjbyF"
             >
               Sizes:
             </h4>
             <div
-              class="sc-gKzZKs etuilD"
+              class="sc-fujAuS hGRjlh"
             >
               <label>
                 <input
@@ -317,7 +335,7 @@ Object {
               </label>
             </div>
             <div
-              class="sc-gKzZKs etuilD"
+              class="sc-fujAuS hGRjlh"
             >
               <label>
                 <input
@@ -333,7 +351,7 @@ Object {
               </label>
             </div>
             <div
-              class="sc-gKzZKs etuilD"
+              class="sc-fujAuS hGRjlh"
             >
               <label>
                 <input
@@ -349,7 +367,7 @@ Object {
               </label>
             </div>
             <div
-              class="sc-gKzZKs etuilD"
+              class="sc-fujAuS hGRjlh"
             >
               <label>
                 <input
@@ -365,7 +383,7 @@ Object {
               </label>
             </div>
             <div
-              class="sc-gKzZKs etuilD"
+              class="sc-fujAuS hGRjlh"
             >
               <label>
                 <input
@@ -381,7 +399,7 @@ Object {
               </label>
             </div>
             <div
-              class="sc-gKzZKs etuilD"
+              class="sc-fujAuS hGRjlh"
             >
               <label>
                 <input
@@ -397,7 +415,7 @@ Object {
               </label>
             </div>
             <div
-              class="sc-gKzZKs etuilD"
+              class="sc-fujAuS hGRjlh"
             >
               <label>
                 <input
@@ -413,12 +431,12 @@ Object {
               </label>
             </div>
             <h4
-              class="sc-fujAuS dxDzXe"
+              class="sc-jrsLdz fOjbyF"
             >
               Brand:
             </h4>
             <div
-              class="sc-gKzZKs sc-iCoJwv etuilD dVMMEz"
+              class="sc-fujAuS sc-pNXYm hGRjlh gvWEyT"
             >
               <label>
                 <input
@@ -436,10 +454,10 @@ Object {
           </div>
         </div>
         <main
-          class="sc-FRoBo"
+          class="sc-dvXWyJ"
         >
           <main
-            class="sc-fXaxWs iwOdso"
+            class="sc-TtYgO dPrJvG"
           >
             <p>
               0
@@ -447,21 +465,21 @@ Object {
             </p>
           </main>
           <div
-            class="sc-iemZnr jycrXB"
+            class="sc-hHEhZx ejlYrJ"
           />
         </main>
       </main>
       <div
-        class="sc-khIiyK kJsotN"
+        class="sc-jgPAOg fsfmqM"
       >
         <button
-          class="sc-ArinF lFCdO"
+          class="sc-hTRmfb iPClqH"
         >
           <div
-            class="sc-hTRmfb jkMHSY"
+            class="sc-gSYEux dFXJoO"
           >
             <div
-              class="sc-jgPAOg iSzPzl"
+              class="sc-laZKXu ibsyOk"
               title="Products in cart quantity"
             >
               0

@@ -377,7 +377,7 @@ class AutoMergeTests(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue(json.loads(Path(self.env['FAKE_GH_STATE']).read_text())['ready'])
 
-    def test_label_removal_uses_issues_write_api_and_accepts_only_404(self):
+    def test_label_removal_uses_rest_api_and_accepts_only_404(self):
         for status, want_exit in ((200, 0), (404, 0), (403, 1), (500, 1)):
             with self.subTest(status=status):
                 self.setUp()
@@ -386,7 +386,7 @@ class AutoMergeTests(unittest.TestCase):
                 self.assertNotEqual(self.run_workflow(), 0)
                 self.assertEqual(self.report_result.returncode, want_exit, self.report_result.stderr)
                 deletes = [c for c in self.state['calls'] if '/labels/ready-for-merge' in ' '.join(c)]
-                self.assertEqual(len(deletes), 1, 'Use REST label deletion with issues:write')
+                self.assertEqual(len(deletes), 1, 'Use REST label deletion')
                 self.assertFalse(any(c[:2] == ['pr', 'edit'] for c in self.state['calls']))
                 if status in (200, 404):
                     self.assertFalse(self.state['ready'])
@@ -476,6 +476,18 @@ class DispatchTests(unittest.TestCase):
                       'pull_request': {'number': 104, 'draft': False,
                                        'user': {'login': 'fullsend-ai-coder[bot]'}}},
         }
+
+    def test_pr_label_deletion_jobs_have_pull_requests_write(self):
+        deletion_jobs = []
+        for name, job in self.workflow['jobs'].items():
+            scripts = '\n'.join(step.get('run', '') for step in job['steps'])
+            if re.search(r'gh api[^\n]*--method DELETE[^\n]*/issues/[^\n]*/labels/', scripts):
+                deletion_jobs.append(name)
+                with self.subTest(job=name):
+                    permissions = job.get('permissions', self.workflow.get('permissions', {}))
+                    self.assertEqual(permissions.get('pull-requests'), 'write',
+                                     'Deleting PR labels requires pull-requests: write (#132)')
+        self.assertCountEqual(deletion_jobs, ['merge-on-clean-review', 'clear-late-ready-label'])
 
     def test_skipped_reviews_do_not_occupy_approval_queue(self):
         self.assertEqual(len(occupied_groups(self.workflow, self.github)), 1)

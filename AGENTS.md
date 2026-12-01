@@ -26,6 +26,11 @@ written or coded, so it must stay current (issue #110).
    that, and say so up front in the PR body's merge note.
 3. Do not put a "docs follow-up" section in the PR body. Agents cannot open
    the follow-up PR, so nothing would track it.
+4. `docs/` is on the auto-merge allowlist
+   ([`delivery.md`](docs/architecture/delivery.md#auto-merge-rules)), so such
+   a PR auto-merges when the other guards pass. No merge note is needed for
+   the docs change alone. Do not put a "docs follow-up" section in the PR
+   body — agents cannot open the follow-up PR, so nothing would track it.
 
 ## Dependency updates
 

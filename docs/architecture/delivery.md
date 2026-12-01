@@ -99,7 +99,7 @@ only when **all** of these hold:
 3. No reviewer's latest review is `CHANGES_REQUESTED` or `DISMISSED`. A
    person's "request changes" vetoes the merge. A dismissal still vetoes;
    the active ruleset does not make it a trusted human override.
-4. Every changed path (old and new names) is under `src/` or `public/`, or is
+4. Every changed path (old and new names) is under `src/`, `public/`, or `docs/`, or is
    the root `firebase.json` or `README.md`. No path may have a dot-prefixed
    segment (`.github/`, `.fullsend/`, …), and no file may be named
    `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` (or their `.local.md` variants), at any depth.
@@ -114,15 +114,14 @@ only when **all** of these hold:
    An API error, partial GraphQL response, or more than 100 threads stops
    auto-merge and is reported; it never silently passes the gate.
 
-Anything else needs a person to merge it. **`docs/` is not on the allowlist**,
-so a PR that updates `docs/architecture/` is not merged automatically
-today. Widening the allowlist needs an authorizing GitHub issue
-cited in the workflow header (issue #11 and issue #98 are the precedents).
+Anything else needs a person to merge it. Widening the allowlist needs an
+authorizing GitHub issue cited in the workflow header (issue #11, issue
+#98, and issue #130 are the precedents).
 
-This does not mean docs updates should be deferred. A change that alters
-behavior these docs describe updates them **in the same PR** and is
-human-merged; the PR body says so up front and has no "docs follow-up"
-section ([`AGENTS.md`](../../AGENTS.md#architecture-docs), issue #110).
+A change that alters behavior these docs describe updates them **in the same
+PR** ([`AGENTS.md`](../../AGENTS.md#architecture-docs), issue #110); such a
+PR auto-merges when the other guards pass and has no "docs follow-up"
+section.
 
 Issue [#104](https://github.com/fullsend-ai/react-shopping-cart/issues/104)
 authorizes low-finding auto-resolution and widens this job's

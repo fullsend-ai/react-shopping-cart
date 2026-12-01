@@ -14,12 +14,11 @@ written or coded, so it must stay current (issue #110).
    and `constraints.md` still change only when a Jira story explicitly
    changes the rule. A change that contradicts one without that authority is
    out of scope, not a docs update.
-2. Such a PR is merged by a person, because `docs/` is not on the auto-merge
-   allowlist
-   ([`delivery.md`](docs/architecture/delivery.md#auto-merge-rules)). Accept
-   that, and say so up front in the PR body's merge note.
-3. Do not put a "docs follow-up" section in the PR body. Agents cannot open
-   the follow-up PR, so nothing would track it.
+2. `docs/` is on the auto-merge allowlist
+   ([`delivery.md`](docs/architecture/delivery.md#auto-merge-rules)), so such
+   a PR auto-merges when the other guards pass. No merge note is needed for
+   the docs change alone. Do not put a "docs follow-up" section in the PR
+   body — agents cannot open the follow-up PR, so nothing would track it.
 
 ## Dependency updates
 

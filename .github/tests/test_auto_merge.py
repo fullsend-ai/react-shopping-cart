@@ -260,7 +260,7 @@ class AutoMergeTests(unittest.TestCase):
     def test_existing_guards_block_before_any_thread_mutation(self):
         cases = [({'head': 'b'*40}, 'head')]
         cases += [({'reviews': [{'author': {'login': 'human'}, 'state': state}]}, 'veto') for state in ('CHANGES_REQUESTED', 'DISMISSED')]
-        cases += [({'files': [{'filename': f}]}, 'path') for f in ('package.json', '.github/workflows/test.yml', 'src/.env', 'src/AGENTS.md', 'src/CLAUDE.local.md', 'docs/README.md', 'README.md.bak')]
+        cases += [({'files': [{'filename': f}]}, 'path') for f in ('package.json', '.github/workflows/test.yml', 'src/.env', 'src/AGENTS.md', 'src/CLAUDE.local.md', 'README.md.bak')]
         cases += [({'files': [{'filename': 'src/safe.ts', 'previous_filename': '.github/old.yml'}]}, 'path'),
                   ({'expected_files': None}, 'count'), ({'expected_files': 2}, 'incomplete')]
         for patch, reason in cases:
@@ -322,7 +322,7 @@ class AutoMergeTests(unittest.TestCase):
         self.assertEqual(self.state['effects'][-1], 'remove-label')
 
     def test_allowlisted_paths_and_previously_resolved_threads_merge(self):
-        for filename in ('src/product.tsx', 'public/index.html', 'firebase.json', 'README.md'):
+        for filename in ('src/product.tsx', 'public/index.html', 'docs/architecture/delivery.md', 'firebase.json', 'README.md'):
             with self.subTest(filename=filename):
                 self.setUp()
                 self.state['files'] = [{'filename': filename}]

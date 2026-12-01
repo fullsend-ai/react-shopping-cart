@@ -15,7 +15,7 @@
 #   4. Path allowlist + structural denylist: every changed path (old and
 #      new names, count read from the API and validated before use, so
 #      neither the 3000-file cap nor a missing count can truncate the
-#      check) must be under src/ or public/, be the root firebase.json, or
+#      check) must be under src/, public/, or docs/, be the root firebase.json, or
 #      be the root README.md; contain no dot-prefixed file or directory
 #      segment at any depth; and match no agent instruction name
 #      (CLAUDE.md, CLAUDE.local.md, AGENTS.md, GEMINI.md) — those
@@ -50,6 +50,8 @@
 # Initial guard authorized by issue #11; the root firebase.json allowance
 # extends it for PR #74; the root README.md allowance is authorized by
 # issue #98, which records its scope, accepted risk and exit condition.
+# The docs/ allowance is authorized by issue #130, which records its scope,
+# accepted risk and exit condition.
 # Any further widening of this allowlist must link an authorizing issue
 # before merge and cite it here — the header is how authority over this
 # gate is recorded, and a refusal is not an authorization.
@@ -155,8 +157,8 @@ jobs:
             if [ -z "$list" ]; then
               continue
             fi
-            if grep -qvE '^src/|^public/|^firebase\.json$|^README\.md$' <<<"$list"; then
-              fail "Path guard: changes outside src/, public/, root firebase.json, or root README.md; a human must merge."
+            if grep -qvE '^src/|^public/|^docs/|^firebase\.json$|^README\.md$' <<<"$list"; then
+              fail "Path guard: changes outside src/, public/, docs/, root firebase.json, or root README.md; a human must merge."
             fi
             if grep -qE '(^|/)\.' <<<"$list"; then
               fail "Path guard: dot-prefixed files or directories; a human must merge."

@@ -15,7 +15,7 @@ it, and implementation plans are written from it). Start here, then read
 | [`components/catalog.md`](components/catalog.md)   | `products.json` schema, id and SKU rules, product images                                 |
 | [`components/filter.md`](components/filter.md)     | Size and brand filters and how they combine                                              |
 | [`components/cart.md`](components/cart.md)         | Cart line, subtotal, free shipping, installments                                         |
-| [`components/ui-shell.md`](components/ui-shell.md) | Page layout, header, loader, theme, shared checkbox, what to reuse                       |
+| [`components/ui-shell.md`](components/ui-shell.md) | Page layout, testing banner, header, loader, theme, shared checkbox, what to reuse       |
 | [`delivery.md`](delivery.md)                       | Jira → agents → PR → merge, workflows, auto-merge rules, hosting (not deployed on merge) |
 | [`decisions/`](decisions/)                         | Business rules settled in Jira (TSTAPP)                                                  |
 

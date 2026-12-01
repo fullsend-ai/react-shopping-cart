@@ -20,13 +20,7 @@ written or coded, so it must stay current (issue #110).
      [`ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md), in the same PR,
      so its summary stays accurate. The row is part of the component doc's
      description even when nothing else in `ARCHITECTURE.md` changes (#133).
-2. Such a PR is merged by a person, because `docs/` is not on the auto-merge
-   allowlist
-   ([`delivery.md`](docs/architecture/delivery.md#auto-merge-rules)). Accept
-   that, and say so up front in the PR body's merge note.
-3. Do not put a "docs follow-up" section in the PR body. Agents cannot open
-   the follow-up PR, so nothing would track it.
-4. `docs/` is on the auto-merge allowlist
+2. `docs/` is on the auto-merge allowlist
    ([`delivery.md`](docs/architecture/delivery.md#auto-merge-rules)), so such
    a PR auto-merges when the other guards pass. No merge note is needed for
    the docs change alone. Do not put a "docs follow-up" section in the PR

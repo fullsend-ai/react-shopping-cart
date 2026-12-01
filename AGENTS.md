@@ -14,6 +14,12 @@ written or coded, so it must stay current (issue #110).
    and `constraints.md` still change only when a Jira story explicitly
    changes the rule. A change that contradicts one without that authority is
    out of scope, not a docs update.
+   - When you add, remove, or change the scope of anything a component doc
+     in `docs/architecture/components/` describes, also update that doc's
+     row in the document index table in
+     [`ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md), in the same PR,
+     so its summary stays accurate. The row is part of the component doc's
+     description even when nothing else in `ARCHITECTURE.md` changes (#133).
 2. Such a PR is merged by a person, because `docs/` is not on the auto-merge
    allowlist
    ([`delivery.md`](docs/architecture/delivery.md#auto-merge-rules)). Accept

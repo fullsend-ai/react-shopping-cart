@@ -9,6 +9,8 @@ work is written or coded (feature requests are reviewed for feasibility against
 it, and implementation plans are written from it). Start here, then read
 [`constraints.md`](constraints.md) for what the store does **not** do.
 
+<!-- When a component doc's scope changes, update its row below in the same PR (AGENTS.md, Architecture docs, rule 1). -->
+
 | Document                                           | What it covers                                                                           |
 | -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | [`constraints.md`](constraints.md)                 | Hard limits. Ideas that break one are out of scope.                                      |

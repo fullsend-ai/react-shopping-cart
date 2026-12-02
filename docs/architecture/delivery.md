@@ -145,15 +145,19 @@ auto-merge success note. Late-label cleanup ignores that success marker. A
 success-note API failure appears in Actions and cannot post a false merge
 refusal after a completed merge. Comment and label operations are
 attempted independently, so an unavailable comments API does not prevent
-label removal. Label deletion uses the REST issues-label endpoint with
-`issues: write`; an HTTP 404 is an idempotent success, while permission and
+label removal. Both jobs use the REST issues-label endpoint and grant
+`pull-requests: write` alongside `issues: write`: the late-label job's
+`pull-requests: read` token returned HTTP 403 on PR label deletion
+([#132](https://github.com/fullsend-ai/react-shopping-cart/issues/132)).
+An HTTP 404 is an idempotent success, while permission and
 service errors remain failures. API outages can still prevent reporting and
 appear in the failed Actions run.
 
 The review producer posts its approval before adding `ready-for-merge`.
 A separate label-event job removes that late label if this workflow has
 already recorded failure for the **current** head. It never resolves
-threads or merges, and ignores failures for previous heads. Both paths use
+threads or merges, has no `contents` permission, and ignores failures for
+previous heads. Both paths use
 separate per-PR **job-level** concurrency groups. Job eligibility is checked
 before entering a group, so unrelated labels, non-approving reviews, human
 reviews and other skipped events cannot replace pending work. The failure
@@ -173,6 +177,12 @@ The read-only `auto-merge-tests.yml` job runs on PRs and pushes to `main`
 when the merge workflow, test files or CI workflow itself change. It runs
 the shell behavior and dispatch tests and checksum-pinned actionlint. These
 checks do not have write permissions or secrets.
+
+After the permissions fix in #132 reaches `main`, verify cleanup on a
+guard-refused agent PR and watch the next five such PRs for successful
+cleanup without HTTP 403 or a stale `ready-for-merge` label. Local tests
+check the permission declarations and execute the cleanup shell against
+an API double; they cannot prove GitHub's live token authorization.
 
 Run locally without GitHub credentials, in an activated Python virtual
 environment:

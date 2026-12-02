@@ -35,6 +35,10 @@ tracker:
         project: TSTAPP
         poll:
             enabled: true
+            query: >-
+                statusCategory != Done
+                AND (labels IS EMPTY OR labels NOT IN ("carmel-fullsend-test"))
+                ORDER BY updated DESC
 artifacts:
     by_source:
         jira: metadata

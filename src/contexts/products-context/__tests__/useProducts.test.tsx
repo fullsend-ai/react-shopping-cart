@@ -133,6 +133,20 @@ describe('[contexts] - products-context', () => {
             style: 'RHNLOD-044',
             title: 'Case Logic 17.3" Laptop Backpack',
           },
+          {
+            availableSizes: [],
+            currencyFormat: '$',
+            currencyId: 'USD',
+            description:
+              'Red Hat Fedora magnetic lapel pin — iron stamped soft enamel plated pin with magnetic closure. 25mm x 19mm',
+            id: 22,
+            installments: 0,
+            isFreeShipping: true,
+            price: 2.07,
+            sku: 6212300000000001,
+            style: 'RHEU-621230',
+            title: 'Fedora Magnetic Lapel Pin',
+          },
         ]);
       });
 
@@ -149,6 +163,7 @@ describe('[contexts] - products-context', () => {
           'Red Hat AI Black T-Shirt',
           'Hydro Flask 21 oz Standard Mouth water bottle',
           'Case Logic 17.3" Laptop Backpack',
+          'Fedora Magnetic Lapel Pin',
         ]);
         expect(filters).toEqual(['M']);
         expect(brandFilters).toEqual(['Red Hat']);
@@ -220,6 +235,7 @@ describe('[contexts] - products-context', () => {
           'Hydro Flask 21 oz Standard Mouth water bottle',
           'Black & Red Contrast Hoodie',
           'Case Logic 17.3" Laptop Backpack',
+          'Fedora Magnetic Lapel Pin',
         ]);
         expect(brandFilters).toEqual(['Red Hat']);
       });
@@ -240,6 +256,7 @@ describe('[contexts] - products-context', () => {
           'Hydro Flask 21 oz Standard Mouth water bottle',
           'Black & Red Contrast Hoodie',
           'Case Logic 17.3" Laptop Backpack',
+          'Fedora Magnetic Lapel Pin',
         ]);
         expect(filters).toEqual(['S']);
       });
@@ -256,6 +273,7 @@ describe('[contexts] - products-context', () => {
         expect(products.map((p) => p.title)).toEqual([
           'Hydro Flask 21 oz Standard Mouth water bottle',
           'Case Logic 17.3" Laptop Backpack',
+          'Fedora Magnetic Lapel Pin',
         ]);
       });
 
@@ -274,6 +292,7 @@ describe('[contexts] - products-context', () => {
           'Red Hat AI Black T-Shirt',
           'Hydro Flask 21 oz Standard Mouth water bottle',
           'Case Logic 17.3" Laptop Backpack',
+          'Fedora Magnetic Lapel Pin',
         ]);
         expect(brandFilters).toEqual([]);
       });

@@ -48,14 +48,15 @@ main  (no deploy)
 
 ## Workflows
 
-| Workflow                 | Trigger                                                                | What it does                                                                                                                                                                                 |
-| ------------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fullsend.yaml`          | issues, `/fs-*` comments, `pull_request`, PR reviews                   | Routes the event to fullsend's `reusable-dispatch.yml` (pinned to v0.57.1), which runs the triage, code, review or fix agent. Also handles `/fs-fix-stop`. Managed by fullsend: do not edit. |
-| `fullsend-poll-jira.yml` | cron `2,7,…,57 * * * *`, manual                                        | Polls Jira (site and project from `.fullsend/config.yaml`) and dispatches the agents for new `/fs-*` commands. Poll and dispatch both use fullsend v0.57.1.                                  |
-| `auto-merge.yml`         | `pull_request_review` submitted; `pull_request` labeled                | Merges approved agent PRs after handling low findings; reports failures and reconciles late ready labels (rules below).                                                                      |
-| `auto-merge-tests.yml`   | PRs and pushes to `main` changing the auto-merge workflow or its tests | Runs merge behavior/dispatch tests and actionlint with a read-only token and no secrets.                                                                                                     |
-| `prioritize.yml`         | `workflow_dispatch` only                                               | Fullsend RICE scoring into a GitHub Project. Managed by fullsend.                                                                                                                            |
-| `security.yml`           | PR to `main`, push to `main`, weekly Monday 06:00 UTC                  | Secret scan with gitleaks over the full history, and `npm audit --omit=dev --audit-level=high` (blocking). A full-tree audit runs but does not block.                                        |
+| Workflow                 | Trigger                                                                        | What it does                                                                                                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `fullsend.yaml`          | issues, `/fs-*` comments, `pull_request`, PR reviews, fork-stub `workflow_run` | Routes the event to fullsend's `reusable-dispatch.yml` (pinned to v0.58.0), which runs the triage, code, review or fix agent. Also handles `/fs-fix-stop`. Managed by fullsend. |
+| `fullsend-fork-pr.yaml`  | fork `pull_request` opened, synchronize, ready_for_review, closed              | Records the event without permissions, secrets, checkout or artifacts. Its successful completion starts the default-branch shim.                                                |
+| `fullsend-poll-jira.yml` | cron `2,7,…,57 * * * *`, manual                                                | Polls Jira (site and project from `.fullsend/config.yaml`) and dispatches the agents for new `/fs-*` commands. Poll and dispatch both use fullsend v0.58.0.                     |
+| `auto-merge.yml`         | `pull_request_review` submitted; `pull_request` labeled                        | Merges approved agent PRs after handling low findings; reports failures and reconciles late ready labels (rules below).                                                         |
+| `auto-merge-tests.yml`   | PRs and pushes to `main` changing the auto-merge workflow or its tests         | Runs merge behavior/dispatch tests and actionlint with a read-only token and no secrets.                                                                                        |
+| `prioritize.yml`         | `workflow_dispatch` only                                                       | Fullsend RICE scoring into a GitHub Project. Managed by fullsend.                                                                                                               |
+| `security.yml`           | PR to `main`, push to `main`, weekly Monday 06:00 UTC                          | Secret scan with gitleaks over the full history, and `npm audit --omit=dev --audit-level=high` (blocking). A full-tree audit runs but does not block.                           |
 
 Dependabot (`.github/dependabot.yml`) opens npm and Actions updates monthly.
 Its ignore rules hold TypeScript at 4.9 ([`AGENTS.md`](../../AGENTS.md)).
@@ -65,6 +66,17 @@ Actions secrets, so a maintainer must comment `/fs-review` to start a review
 through the authorized base-branch `issue_comment` path. Repeating that
 command after new commits requests another review; rerunning the original
 Dependabot workflow does not change its credential restrictions.
+
+Fork PRs also have a separate route: the unprivileged `fullsend-fork-pr`
+stub completes, then `workflow_run` starts the shim from the default branch.
+The shim accepts only a successful `pull_request` run at the stub's exact
+path from a fork. The v0.58.0 dispatcher looks up the PR through the API,
+checks the run's head repository and SHA against the current PR, and requires
+the PR author to have triage access for review or the closer to have write
+access for retro. It reads no stub artifacts and does not execute fork code
+in the dispatch path. A fork label event does not authorize review; a
+maintainer can still comment `/fs-review`. This GitHub-only relay becomes
+active after its workflows reach the default branch.
 
 ## Checks a PR must pass
 

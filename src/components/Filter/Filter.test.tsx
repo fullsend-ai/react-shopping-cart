@@ -48,11 +48,11 @@ describe('[components] - Filter', () => {
     expect(screen.getByText('0 Product(s) found')).toBeInTheDocument();
 
     await userEvent.click(screen.getByLabelText('Red Hat'));
-    expect(await screen.findByText('6 Product(s) found')).toBeInTheDocument();
+    expect(await screen.findByText('7 Product(s) found')).toBeInTheDocument();
     expect(screen.getByLabelText('Red Hat')).toBeChecked();
 
     await userEvent.click(screen.getByLabelText('Red Hat'));
-    expect(await screen.findByText('22 Product(s) found')).toBeInTheDocument();
+    expect(await screen.findByText('23 Product(s) found')).toBeInTheDocument();
     expect(screen.getByLabelText('Red Hat')).not.toBeChecked();
   });
 
@@ -249,6 +249,52 @@ describe('[components] - Filter', () => {
     // It has no size, so it passes every size filter (decision 0004).
     test.each([...availableSizes, 'Red Hat'])(
       'should show the backpack when filtering by %s',
+      async (label) => {
+        setupWithTitles();
+
+        await userEvent.click(screen.getByLabelText(label));
+        expect(await screen.findByText(title)).toBeInTheDocument();
+      }
+    );
+  });
+
+  describe('Fedora Magnetic Lapel Pin', () => {
+    const title = 'Fedora Magnetic Lapel Pin';
+
+    const ProductTitles = () => {
+      const { products } = useProducts();
+      return (
+        <ul>
+          {products.map(({ id, title }) => (
+            <li key={id}>{title}</li>
+          ))}
+        </ul>
+      );
+    };
+
+    const setupWithTitles = () =>
+      renderWithThemeProvider(
+        <ProductsProvider>
+          <Filter />
+          <ProductTitles />
+        </ProductsProvider>
+      );
+
+    test('should show the pin with no filter selected', async () => {
+      setupWithTitles();
+
+      // Toggle the brand filter on and off to list the unfiltered catalog.
+      await userEvent.click(screen.getByLabelText('Red Hat'));
+      await userEvent.click(screen.getByLabelText('Red Hat'));
+      expect(
+        await screen.findByText('Black Tule Oversized')
+      ).toBeInTheDocument();
+      expect(screen.getByText(title)).toBeInTheDocument();
+    });
+
+    // It has no size, so it passes every size filter (decision 0004).
+    test.each([...availableSizes, 'Red Hat'])(
+      'should show the pin when filtering by %s',
       async (label) => {
         setupWithTitles();
 

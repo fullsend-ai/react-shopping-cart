@@ -959,4 +959,139 @@ describe('[components] - Product', () => {
       expect(screen.queryByText(/undefined/)).not.toBeInTheDocument();
     });
   });
+
+  describe('Fedora Magnetic Lapel Pin', () => {
+    const title = 'Fedora Magnetic Lapel Pin';
+    const imagePath = (file: string) =>
+      path.resolve(__dirname, '../../../static/products', file);
+    const checksum = (file: string) =>
+      createHash('sha256')
+        .update(readFileSync(imagePath(file)))
+        .digest('hex');
+    // Width and height of a WebP file, read from its first chunk.
+    const dimensions = (file: string) => {
+      const data = readFileSync(imagePath(file));
+      const chunk = data.toString('ascii', 12, 16);
+      if (chunk === 'VP8 ') {
+        return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+      }
+      if (chunk === 'VP8L') {
+        const bits = data.readUInt32LE(21);
+        return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+      }
+      return [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+    };
+
+    const getPin = async () => {
+      const products = await getProducts();
+      return products.find((p) => p.title === title) as IProduct;
+    };
+
+    const setupWithCart = (...products: IProduct[]) =>
+      renderWithThemeProvider(
+        <CartProvider>
+          {products.map((product) => (
+            <Product product={product} key={product.id} />
+          ))}
+          <Cart />
+        </CartProvider>
+      );
+
+    const cartLineTexts = () =>
+      screen.queryAllByText(/Quantity:/).map((desc) => desc.textContent);
+
+    test('should be in the catalog once with the requested details', async () => {
+      const products = await getProducts();
+      const matches = products.filter((p) => p.title === title);
+
+      expect(matches).toHaveLength(1);
+      expect(matches[0]).toEqual({
+        id: 22,
+        sku: 6212300000000001,
+        title,
+        description:
+          'Red Hat Fedora magnetic lapel pin — iron stamped soft enamel plated pin with magnetic closure. 25mm x 19mm',
+        availableSizes: [],
+        style: 'RHEU-621230',
+        price: 2.07,
+        installments: 0,
+        currencyId: 'USD',
+        currencyFormat: '$',
+        isFreeShipping: true,
+      });
+    });
+
+    test('should have a unique id and a unique 16-digit safe-integer sku', async () => {
+      const products = await getProducts();
+      const product = await getPin();
+
+      expect(String(product.sku)).toHaveLength(16);
+      expect(Number.isSafeInteger(product.sku)).toBe(true);
+      expect(products.filter(({ id }) => id === product.id)).toHaveLength(1);
+      expect(products.filter(({ sku }) => sku === product.sku)).toHaveLength(1);
+    });
+
+    test('should match the Red Hat brand filter', async () => {
+      const product = await getPin();
+
+      expect(matchesBrand(product, 'Red Hat')).toBe(true);
+    });
+
+    test('should have product and cart images', async () => {
+      const { sku } = await getPin();
+
+      expect(() =>
+        require(`static/products/${sku}-1-product.webp`)
+      ).not.toThrow();
+      expect(() =>
+        require(`static/products/${sku}-2-product.webp`)
+      ).not.toThrow();
+      expect(() => require(`static/products/${sku}-1-cart.webp`)).not.toThrow();
+    });
+
+    test('should not reuse the front image as the hover image', async () => {
+      const { sku } = await getPin();
+
+      expect(checksum(`${sku}-2-product.webp`)).not.toBe(
+        checksum(`${sku}-1-product.webp`)
+      );
+    });
+
+    test('should have product images at 276x400 and a cart image at 120x174', async () => {
+      const { sku } = await getPin();
+
+      expect(dimensions(`${sku}-1-product.webp`)).toEqual([276, 400]);
+      expect(dimensions(`${sku}-2-product.webp`)).toEqual([276, 400]);
+      expect(dimensions(`${sku}-1-cart.webp`)).toEqual([120, 174]);
+    });
+
+    test('should render with its price and free shipping', async () => {
+      setup({ product: await getPin() });
+
+      expect(screen.getByText(title)).toBeInTheDocument();
+      expect(screen.getByText('2')).toBeInTheDocument();
+      expect(screen.getByText('.07')).toBeInTheDocument();
+      expect(screen.getByText('Free shipping')).toBeInTheDocument();
+    });
+
+    test('should show only its style in the cart line, never undefined', async () => {
+      const products = await getProducts();
+      const fleece = products.find(
+        (p) => p.title === 'Craghoppers Grey Half Zip Fleece'
+      ) as IProduct;
+      setupWithCart(await getPin(), fleece);
+
+      for (const button of screen.getAllByRole('button', {
+        name: 'Add to cart',
+      })) {
+        await userEvent.click(button);
+      }
+
+      expect(cartLineTexts()).toEqual([
+        'RHEU-621230 Quantity: 1',
+        'S | RHNL-032 Quantity: 1',
+      ]);
+      expect(screen.queryByText(/undefined/)).not.toBeInTheDocument();
+    });
+  });
 });

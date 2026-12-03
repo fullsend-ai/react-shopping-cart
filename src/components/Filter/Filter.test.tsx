@@ -48,11 +48,11 @@ describe('[components] - Filter', () => {
     expect(screen.getByText('0 Product(s) found')).toBeInTheDocument();
 
     await userEvent.click(screen.getByLabelText('Red Hat'));
-    expect(await screen.findByText('7 Product(s) found')).toBeInTheDocument();
+    expect(await screen.findByText('8 Product(s) found')).toBeInTheDocument();
     expect(screen.getByLabelText('Red Hat')).toBeChecked();
 
     await userEvent.click(screen.getByLabelText('Red Hat'));
-    expect(await screen.findByText('23 Product(s) found')).toBeInTheDocument();
+    expect(await screen.findByText('24 Product(s) found')).toBeInTheDocument();
     expect(screen.getByLabelText('Red Hat')).not.toBeChecked();
   });
 

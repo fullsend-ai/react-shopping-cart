@@ -147,6 +147,20 @@ describe('[contexts] - products-context', () => {
             style: 'RHEU-621230',
             title: 'Fedora Magnetic Lapel Pin',
           },
+          {
+            availableSizes: [],
+            currencyFormat: '$',
+            currencyId: 'USD',
+            description:
+              'Red Hat Eco Socks — knitted socks, 80% cotton 17% polyamide 3% elastane. Branded with Red Hat Fedora icon and logo',
+            id: 23,
+            installments: 0,
+            isFreeShipping: true,
+            price: 10.91,
+            sku: 6212070000000001,
+            style: 'RHEU-621207',
+            title: 'Red Hat Eco Socks',
+          },
         ]);
       });
 
@@ -164,6 +178,7 @@ describe('[contexts] - products-context', () => {
           'Hydro Flask 21 oz Standard Mouth water bottle',
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
+          'Red Hat Eco Socks',
         ]);
         expect(filters).toEqual(['M']);
         expect(brandFilters).toEqual(['Red Hat']);
@@ -236,6 +251,7 @@ describe('[contexts] - products-context', () => {
           'Black & Red Contrast Hoodie',
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
+          'Red Hat Eco Socks',
         ]);
         expect(brandFilters).toEqual(['Red Hat']);
       });
@@ -257,6 +273,7 @@ describe('[contexts] - products-context', () => {
           'Black & Red Contrast Hoodie',
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
+          'Red Hat Eco Socks',
         ]);
         expect(filters).toEqual(['S']);
       });
@@ -274,6 +291,7 @@ describe('[contexts] - products-context', () => {
           'Hydro Flask 21 oz Standard Mouth water bottle',
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
+          'Red Hat Eco Socks',
         ]);
       });
 
@@ -293,6 +311,7 @@ describe('[contexts] - products-context', () => {
           'Hydro Flask 21 oz Standard Mouth water bottle',
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
+          'Red Hat Eco Socks',
         ]);
         expect(brandFilters).toEqual([]);
       });

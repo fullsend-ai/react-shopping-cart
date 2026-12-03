@@ -1094,4 +1094,107 @@ describe('[components] - Product', () => {
       expect(screen.queryByText(/undefined/)).not.toBeInTheDocument();
     });
   });
+
+  describe('Red Hat Eco Socks', () => {
+    const title = 'Red Hat Eco Socks';
+    const imagePath = (file: string) =>
+      path.resolve(__dirname, '../../../static/products', file);
+    const checksum = (file: string) =>
+      createHash('sha256')
+        .update(readFileSync(imagePath(file)))
+        .digest('hex');
+    // Width and height of a WebP file, read from its first chunk.
+    const dimensions = (file: string) => {
+      const data = readFileSync(imagePath(file));
+      const chunk = data.toString('ascii', 12, 16);
+      if (chunk === 'VP8 ') {
+        return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+      }
+      if (chunk === 'VP8L') {
+        const bits = data.readUInt32LE(21);
+        return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+      }
+      return [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+    };
+
+    const getSocks = async () => {
+      const products = await getProducts();
+      return products.find((p) => p.title === title) as IProduct;
+    };
+
+    test('should be in the catalog once with the requested details', async () => {
+      const products = await getProducts();
+      const matches = products.filter((p) => p.title === title);
+
+      expect(matches).toHaveLength(1);
+      expect(matches[0]).toEqual({
+        id: 23,
+        sku: 6212070000000001,
+        title,
+        description:
+          'Red Hat Eco Socks — knitted socks, 80% cotton 17% polyamide 3% elastane. Branded with Red Hat Fedora icon and logo',
+        availableSizes: [],
+        style: 'RHEU-621207',
+        price: 10.91,
+        installments: 0,
+        currencyId: 'USD',
+        currencyFormat: '$',
+        isFreeShipping: true,
+      });
+    });
+
+    test('should have a unique id and a unique 16-digit safe-integer sku', async () => {
+      const products = await getProducts();
+      const product = await getSocks();
+
+      expect(String(product.sku)).toHaveLength(16);
+      expect(Number.isSafeInteger(product.sku)).toBe(true);
+      expect(products.filter(({ id }) => id === product.id)).toHaveLength(1);
+      expect(products.filter(({ sku }) => sku === product.sku)).toHaveLength(1);
+    });
+
+    test('should match the Red Hat brand filter', async () => {
+      const product = await getSocks();
+
+      expect(product.description).toContain('Red Hat');
+      expect(matchesBrand(product, 'Red Hat')).toBe(true);
+    });
+
+    test('should have product and cart images', async () => {
+      const { sku } = await getSocks();
+
+      expect(() =>
+        require(`static/products/${sku}-1-product.webp`)
+      ).not.toThrow();
+      expect(() =>
+        require(`static/products/${sku}-2-product.webp`)
+      ).not.toThrow();
+      expect(() => require(`static/products/${sku}-1-cart.webp`)).not.toThrow();
+    });
+
+    test('should not reuse the front image as the hover image', async () => {
+      const { sku } = await getSocks();
+
+      expect(checksum(`${sku}-2-product.webp`)).not.toBe(
+        checksum(`${sku}-1-product.webp`)
+      );
+    });
+
+    test('should have product images at 276x400 and a cart image at 120x174', async () => {
+      const { sku } = await getSocks();
+
+      expect(dimensions(`${sku}-1-product.webp`)).toEqual([276, 400]);
+      expect(dimensions(`${sku}-2-product.webp`)).toEqual([276, 400]);
+      expect(dimensions(`${sku}-1-cart.webp`)).toEqual([120, 174]);
+    });
+
+    test('should render with its price and free shipping', async () => {
+      setup({ product: await getSocks() });
+
+      expect(screen.getByText(title)).toBeInTheDocument();
+      expect(screen.getByText('10')).toBeInTheDocument();
+      expect(screen.getByText('.91')).toBeInTheDocument();
+      expect(screen.getByText('Free shipping')).toBeInTheDocument();
+    });
+  });
 });

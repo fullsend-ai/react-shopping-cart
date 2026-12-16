@@ -314,6 +314,19 @@
         "sku": 6212070000000001,
         "style": "RHEU-621207",
         "title": "Red Hat Eco Socks"
+      },
+      {
+        "availableSizes": [],
+        "currencyFormat": "$",
+        "currencyId": "USD",
+        "description": "Red Hat Recycled Trucker Cap — solid black low-profile cap with embroidered Red Hat fedora logo on the front, Red Hat wordmark on the back, metal slide-buckle closure",
+        "id": 24,
+        "installments": 0,
+        "isFreeShipping": true,
+        "price": 24,
+        "sku": 6210420000000001,
+        "style": "RHEU-621042",
+        "title": "Recycled Trucker Cap"
       }
     ]
   }

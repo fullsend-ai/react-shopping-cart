@@ -161,6 +161,20 @@ describe('[contexts] - products-context', () => {
             style: 'RHEU-621207',
             title: 'Red Hat Eco Socks',
           },
+          {
+            availableSizes: [],
+            currencyFormat: '$',
+            currencyId: 'USD',
+            description:
+              'Red Hat Recycled Trucker Cap — solid black low-profile cap with embroidered Red Hat fedora logo on the front, Red Hat wordmark on the back, metal slide-buckle closure',
+            id: 24,
+            installments: 0,
+            isFreeShipping: true,
+            price: 24,
+            sku: 6210420000000001,
+            style: 'RHEU-621042',
+            title: 'Recycled Trucker Cap',
+          },
         ]);
       });
 
@@ -179,6 +193,7 @@ describe('[contexts] - products-context', () => {
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
           'Red Hat Eco Socks',
+          'Recycled Trucker Cap',
         ]);
         expect(filters).toEqual(['M']);
         expect(brandFilters).toEqual(['Red Hat']);
@@ -252,6 +267,7 @@ describe('[contexts] - products-context', () => {
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
           'Red Hat Eco Socks',
+          'Recycled Trucker Cap',
         ]);
         expect(brandFilters).toEqual(['Red Hat']);
       });
@@ -274,6 +290,7 @@ describe('[contexts] - products-context', () => {
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
           'Red Hat Eco Socks',
+          'Recycled Trucker Cap',
         ]);
         expect(filters).toEqual(['S']);
       });
@@ -292,6 +309,7 @@ describe('[contexts] - products-context', () => {
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
           'Red Hat Eco Socks',
+          'Recycled Trucker Cap',
         ]);
       });
 
@@ -312,6 +330,7 @@ describe('[contexts] - products-context', () => {
           'Case Logic 17.3" Laptop Backpack',
           'Fedora Magnetic Lapel Pin',
           'Red Hat Eco Socks',
+          'Recycled Trucker Cap',
         ]);
         expect(brandFilters).toEqual([]);
       });

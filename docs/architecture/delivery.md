@@ -23,7 +23,8 @@ Jira TSTAPP story
 triage agent ── comments on the story: open questions, then "ready", test case
   │ a person comments /fs-code (or /fs-code <instruction>)
   ▼
-code agent (fullsend-ai-coder[bot]) ── opens a PR "feat(TSTAPP-N): …", posts the link on the story
+code agent (fullsend-ai-coder[bot]) ── opens a PR "feat(TSTAPP-N): …", posts the link on the story,
+  │                                    then moves the story ("In Progress", CODE_JIRA_PR_READY_TRANSITION)
   │ pull_request → fullsend.yaml
   ▼
 review agent (fullsend-ai-review[bot]) ── approves or requests changes
@@ -40,7 +41,21 @@ main  (no deploy)
 - **Triage auto-promotion:** [`.fullsend/triage.yaml`](../../.fullsend/triage.yaml)
   promotes sufficient issues in `bug`, `performance`, `documentation` and
   `feature` to ready-to-code. `security` and `other` never auto-promote
-  (issue #11).
+  (issue #11). This overlay extends the triage harness pinned to the agents
+  v0.56.1 release.
+- **Jira transition on PR open or update:** the code harness is a repo-local
+  overlay, [`.fullsend/code.yaml`](../../.fullsend/code.yaml), extending the
+  code harness pinned to the agents v0.59.0 release. It sets
+  `CODE_JIRA_PR_READY_TRANSITION` to `"In Progress"`, so after posting the PR
+  link on the story the code post-script applies that Jira transition. It
+  does so only for an open, non-draft PR and does not retry. A failed
+  transition only logs a warning in the post-script and does not fail the
+  run, so check the story's status if it did not move. The post-script also
+  applies the transition when a later code run pushes new commits to the
+  existing PR. If the story has already moved, that transition may not be
+  available from its current status, so a warning is expected on those runs
+  and does not mean the PR-open transition failed. Whether `"In Progress"` is
+  the right TSTAPP transition name is tracked in #153.
 - **Stop the fix agent:** comment `/fs-fix-stop` on the PR (adds the
   `fullsend-no-fix` label). `/fs-fix` re-engages it.
 - Run artifacts from Jira-originated runs are metadata only

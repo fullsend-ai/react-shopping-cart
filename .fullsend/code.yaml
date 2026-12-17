@@ -1,3 +1,16 @@
+# Demo overlay: move the Jira story when the code agent opens a PR.
+# Composes the stock code harness (pinned to the v0.59.0 agents release)
+# and overrides only CODE_JIRA_PR_READY_TRANSITION. The base leaves it
+# "off"; setting it to a transition name makes the code post-script apply
+# that Jira transition to the story after it posts the PR link, so a
+# Jira-originated story shows it is in progress once its PR is open.
+#
+# The post-script transitions only an open, non-draft PR, does not retry,
+# and only logs a warning if the transition fails; the run still succeeds.
+# It also tries the transition when a later code run pushes new commits to
+# the existing PR; if the story has already moved, a warning is expected.
+# "In Progress" is the value as currently configured (verifying the TSTAPP
+# transition name is tracked in #153).
 base: https://raw.githubusercontent.com/fullsend-ai/agents/0dd8e37b7d97dad1fb011c045fcbddfbe063f36d/harness/code.yaml#sha256=fb0dfe7da5b1465dd8e536131f905ffdaa6784e0200e314ebdee10ee8bce7147
 env:
   runner:

@@ -175,6 +175,20 @@ describe('[contexts] - products-context', () => {
             style: 'RHEU-621042',
             title: 'Recycled Trucker Cap',
           },
+          {
+            availableSizes: ['S', 'M', 'L', 'XL', 'XXL'],
+            currencyFormat: '$',
+            currencyId: 'USD',
+            description:
+              'Red Hat Stormtech pique polo — H2X-DRY micro-pique performance polo, 3-button placket, Fedora icon on left chest, Red Hat logo at back collar',
+            id: 25,
+            installments: 0,
+            isFreeShipping: true,
+            price: 35.45,
+            sku: 1483000000000001,
+            style: 'RHNL-035',
+            title: 'Stormtech Pique Polo Mens',
+          },
         ]);
       });
 
@@ -194,6 +208,7 @@ describe('[contexts] - products-context', () => {
           'Fedora Magnetic Lapel Pin',
           'Red Hat Eco Socks',
           'Recycled Trucker Cap',
+          'Stormtech Pique Polo Mens',
         ]);
         expect(filters).toEqual(['M']);
         expect(brandFilters).toEqual(['Red Hat']);
@@ -268,6 +283,7 @@ describe('[contexts] - products-context', () => {
           'Fedora Magnetic Lapel Pin',
           'Red Hat Eco Socks',
           'Recycled Trucker Cap',
+          'Stormtech Pique Polo Mens',
         ]);
         expect(brandFilters).toEqual(['Red Hat']);
       });
@@ -291,6 +307,7 @@ describe('[contexts] - products-context', () => {
           'Fedora Magnetic Lapel Pin',
           'Red Hat Eco Socks',
           'Recycled Trucker Cap',
+          'Stormtech Pique Polo Mens',
         ]);
         expect(filters).toEqual(['S']);
       });
@@ -331,6 +348,7 @@ describe('[contexts] - products-context', () => {
           'Fedora Magnetic Lapel Pin',
           'Red Hat Eco Socks',
           'Recycled Trucker Cap',
+          'Stormtech Pique Polo Mens',
         ]);
         expect(brandFilters).toEqual([]);
       });

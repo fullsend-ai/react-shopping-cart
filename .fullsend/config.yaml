@@ -18,7 +18,10 @@ agents:
     # (security and other are excluded). See .fullsend/triage.yaml.
     - name: triage
       source: triage.yaml
-    # Use the repo-local Code harness to configure the Jira PR-ready transition.
+    # The Jira poller only evaluates agents registered here, so /fs-code needs
+    # this entry to dispatch. Repo-local overlay of the code harness (pinned
+    # to the agents v0.59.0 release) that sets the Jira PR-ready transition.
+    # See .fullsend/code.yaml.
     #
     # Authorization is by Jira project role (no `authorization:` block), so
     # anyone in TSTAPP's "Developers" role can start code — including people

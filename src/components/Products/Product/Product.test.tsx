@@ -1333,4 +1333,134 @@ describe('[components] - Product', () => {
       expect(screen.queryByText(/undefined/)).not.toBeInTheDocument();
     });
   });
+
+  describe('Stormtech Pique Polo Mens', () => {
+    const title = 'Stormtech Pique Polo Mens';
+    const imagePath = (file: string) =>
+      path.resolve(__dirname, '../../../static/products', file);
+    const checksum = (file: string) =>
+      createHash('sha256')
+        .update(readFileSync(imagePath(file)))
+        .digest('hex');
+    // Width and height of a WebP file, read from its first chunk.
+    const dimensions = (file: string) => {
+      const data = readFileSync(imagePath(file));
+      const chunk = data.toString('ascii', 12, 16);
+      if (chunk === 'VP8 ') {
+        return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+      }
+      if (chunk === 'VP8L') {
+        const bits = data.readUInt32LE(21);
+        return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+      }
+      return [data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1];
+    };
+
+    const getPolo = async () => {
+      const products = await getProducts();
+      return products.find((p) => p.title === title) as IProduct;
+    };
+
+    test('should be in the catalog once with the requested details', async () => {
+      const products = await getProducts();
+      const matches = products.filter((p) => p.title === title);
+
+      expect(matches).toHaveLength(1);
+      expect(matches[0]).toEqual({
+        id: 25,
+        sku: 1483000000000001,
+        title,
+        description:
+          'Red Hat Stormtech pique polo — H2X-DRY micro-pique performance polo, 3-button placket, Fedora icon on left chest, Red Hat logo at back collar',
+        availableSizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        style: 'RHNL-035',
+        price: 35.45,
+        installments: 0,
+        currencyId: 'USD',
+        currencyFormat: '$',
+        isFreeShipping: true,
+      });
+    });
+
+    test('should have a unique id and a unique 16-digit safe-integer sku', async () => {
+      const products = await getProducts();
+      const product = await getPolo();
+
+      expect(String(product.sku)).toHaveLength(16);
+      expect(Number.isSafeInteger(product.sku)).toBe(true);
+      expect(products.filter(({ id }) => id === product.id)).toHaveLength(1);
+      expect(products.filter(({ sku }) => sku === product.sku)).toHaveLength(1);
+    });
+
+    test('should only use sizes from the filter vocabulary', async () => {
+      const product = await getPolo();
+
+      product.availableSizes.forEach((size) => {
+        expect(availableSizes).toContain(size);
+      });
+      expect(product.availableSizes).not.toContain('XXXL');
+    });
+
+    test('should match the Red Hat brand filter', async () => {
+      const product = await getPolo();
+
+      expect(product.description).toContain('Red Hat');
+      expect(matchesBrand(product, 'Red Hat')).toBe(true);
+    });
+
+    test('should have product and cart images', async () => {
+      const { sku } = await getPolo();
+
+      expect(() =>
+        require(`static/products/${sku}-1-product.webp`)
+      ).not.toThrow();
+      expect(() =>
+        require(`static/products/${sku}-2-product.webp`)
+      ).not.toThrow();
+      expect(() => require(`static/products/${sku}-1-cart.webp`)).not.toThrow();
+    });
+
+    test('should not reuse the front image as the hover image', async () => {
+      const { sku } = await getPolo();
+
+      expect(checksum(`${sku}-2-product.webp`)).not.toBe(
+        checksum(`${sku}-1-product.webp`)
+      );
+    });
+
+    test('should have product images at 276x400 and a cart image at 120x174', async () => {
+      const { sku } = await getPolo();
+
+      expect(dimensions(`${sku}-1-product.webp`)).toEqual([276, 400]);
+      expect(dimensions(`${sku}-2-product.webp`)).toEqual([276, 400]);
+      expect(dimensions(`${sku}-1-cart.webp`)).toEqual([120, 174]);
+    });
+
+    test('should render with its price and free shipping', async () => {
+      setup({ product: await getPolo() });
+
+      expect(screen.getByText(title)).toBeInTheDocument();
+      expect(screen.getByText('35')).toBeInTheDocument();
+      expect(screen.getByText('.45')).toBeInTheDocument();
+      expect(screen.getByText('Free shipping')).toBeInTheDocument();
+    });
+
+    test('should show its size and style in the cart line', async () => {
+      renderWithThemeProvider(
+        <CartProvider>
+          <Product product={await getPolo()} />
+          <Cart />
+        </CartProvider>
+      );
+
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Add to cart' })
+      );
+
+      expect(
+        screen.queryAllByText(/Quantity:/).map((desc) => desc.textContent)
+      ).toEqual(['S | RHNL-035 Quantity: 1']);
+      expect(screen.queryByText(/undefined/)).not.toBeInTheDocument();
+    });
+  });
 });

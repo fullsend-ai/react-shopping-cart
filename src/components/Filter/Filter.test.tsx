@@ -48,11 +48,11 @@ describe('[components] - Filter', () => {
     expect(screen.getByText('0 Product(s) found')).toBeInTheDocument();
 
     await userEvent.click(screen.getByLabelText('Red Hat'));
-    expect(await screen.findByText('9 Product(s) found')).toBeInTheDocument();
+    expect(await screen.findByText('10 Product(s) found')).toBeInTheDocument();
     expect(screen.getByLabelText('Red Hat')).toBeChecked();
 
     await userEvent.click(screen.getByLabelText('Red Hat'));
-    expect(await screen.findByText('25 Product(s) found')).toBeInTheDocument();
+    expect(await screen.findByText('26 Product(s) found')).toBeInTheDocument();
     expect(screen.getByLabelText('Red Hat')).not.toBeChecked();
   });
 
@@ -346,6 +346,52 @@ describe('[components] - Filter', () => {
 
         await userEvent.click(screen.getByLabelText(label));
         expect(await screen.findByText(title)).toBeInTheDocument();
+      }
+    );
+  });
+
+  describe('Stormtech Pique Polo Mens', () => {
+    const title = 'Stormtech Pique Polo Mens';
+
+    const ProductTitles = () => {
+      const { products } = useProducts();
+      return (
+        <ul>
+          {products.map(({ id, title }) => (
+            <li key={id}>{title}</li>
+          ))}
+        </ul>
+      );
+    };
+
+    const setupWithTitles = () =>
+      renderWithThemeProvider(
+        <ProductsProvider>
+          <Filter />
+          <ProductTitles />
+        </ProductsProvider>
+      );
+
+    test.each(['S', 'M', 'L', 'XL', 'XXL', 'Red Hat'])(
+      'should show the polo when filtering by %s',
+      async (label) => {
+        setupWithTitles();
+
+        await userEvent.click(screen.getByLabelText(label));
+        expect(await screen.findByText(title)).toBeInTheDocument();
+      }
+    );
+
+    test.each(['XS', 'ML'])(
+      'should not show the polo when filtering by %s',
+      async (size) => {
+        setupWithTitles();
+
+        await userEvent.click(screen.getByLabelText(size));
+        expect(
+          await screen.findByText('Red Hat AI Black T-Shirt')
+        ).toBeInTheDocument();
+        expect(screen.queryByText(title)).not.toBeInTheDocument();
       }
     );
   });

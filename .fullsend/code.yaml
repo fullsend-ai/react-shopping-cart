@@ -1,0 +1,4 @@
+base: https://raw.githubusercontent.com/fullsend-ai/agents/0dd8e37b7d97dad1fb011c045fcbddfbe063f36d/harness/code.yaml#sha256=fb0dfe7da5b1465dd8e536131f905ffdaa6784e0200e314ebdee10ee8bce7147
+env:
+  runner:
+    CODE_JIRA_PR_READY_TRANSITION: "In Progress"
